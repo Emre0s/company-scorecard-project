@@ -95,6 +95,19 @@ public sealed class TenantFilterTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Update_InTenantA_DetachedOwnRecord_IsSaved()
+    {
+        // Update() marks every property modified, OrgId included; an unchanged OrgId of the active organization is allowed (review L-2).
+        var inA = Context(OrgA);
+        inA.ProbeRecords.Update(new ProbeRecord { Id = _a1.Id, OrgId = OrgA, Name = "renamed by A" });
+
+        await inA.SaveChangesAsync(Cancel);
+
+        Assert.Equal("renamed by A", await StoredNameAsync(_a1.Id));
+        Assert.Equal(OrgA, await StoredOrgIdAsync(_a1.Id));
+    }
+
+    [Fact]
     public async Task Delete_InTenantA_CannotDeleteTenantBRecordViaStub()
     {
         // A stub that claims organization A for B's key: no load, so EF Core's query filter never runs (review H-1).

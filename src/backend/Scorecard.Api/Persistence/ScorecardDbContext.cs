@@ -92,8 +92,10 @@ public class ScorecardDbContext : DbContext
                     break;
                 case EntityState.Modified:
                 case EntityState.Deleted:
+                    // Compared by value, not IsModified: Update() marks an unchanged OrgId modified too (review L-2).
+                    // A value that merely claims the active organization is caught by the OrgId concurrency token.
                     var active = CurrentOrgId;
-                    if (orgId.IsModified || !Equals(orgId.CurrentValue, orgId.OriginalValue) || !Equals(orgId.OriginalValue, active))
+                    if (!Equals(orgId.CurrentValue, orgId.OriginalValue) || !Equals(orgId.OriginalValue, active))
                     {
                         throw new InvalidOperationException("A tenant record cannot be moved to, or changed in, another organization.");
                     }
