@@ -31,3 +31,5 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: haftalık karne e-postası spec'inden ve ilk deploy'dan önce ADR — Deferred by: Emre Söylemez, 2026-12-12, deploy kararı henüz yok
 - **B-8** — Depoyu OneDrive dışına taşımak (ör. `C:\dev\company-scorecard-project`); OneDrive `node_modules`/`bin`/`obj` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — Source: bootstrap 2026-12-12 — Severity: n/a
   — Recommendation: walking skeleton BUILD'inden önce taşı; flaky test görülürse R-03'te önce bunu ele — Deferred by: Emre Söylemez, 2026-12-12, şimdilik ertelendi
+- **B-9** — `ExecuteUpdate` ile `OrgId` başka kuruma taşınabilir; `SaveChanges` kiracı kuralı bu yolda çalışmaz — Source: spec 0001, review round 1 (`src/backend/Scorecard.Api/Persistence/ScorecardDbContext.cs:78-104`) — Severity: Low
+  — Recommendation: ilk kiracı entity'sinin spec'i, `ExecuteUpdate`'te `OrgId` hedeflenmesini bir IL kuralıyla (`SetProperty` argümanı) ya da bir `IQueryExpressionInterceptor` ile yasaklasın — Deferred by: Emre Söylemez, 2026-12-12, bugünkü kodda yazma yolu yok; çözüm ilk iş entity'siyle tasarlanmalı
