@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Scorecard.Api.Persistence;
+using Scorecard.Api.Tenancy;
 using Testcontainers.PostgreSql;
 
 namespace Scorecard.Api.Tests.Infrastructure;
@@ -20,7 +21,7 @@ public sealed class PostgresFixture : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         await _container.StartAsync().ConfigureAwait(false);
-        await using var context = new ScorecardDbContext(Options<ScorecardDbContext>(ConnectionString));
+        await using var context = new ScorecardDbContext(Options<ScorecardDbContext>(ConnectionString), new TenantContext());
         await context.Database.MigrateAsync().ConfigureAwait(false);
     }
 
