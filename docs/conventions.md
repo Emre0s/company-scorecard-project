@@ -58,6 +58,12 @@
 6. **Kiracı:** her kiracı verisi tablosunda `org_id NOT NULL`; `org_id` yalnız oturumdan gelir (`docs/security.md`).
 7. **Salt ekleme:** `quote_revisions` ve `event_log` için uygulama yalnız `INSERT` yapar.
 
+## UI and design
+- **Mockup kuralı (spec 0001):** her UI spec'i brief'in görsel diline (`docs/brief/`) uygun bir Claude Artifact
+  mockup'ına, onaylanan **sürüm kimliğiyle** bağlanır (spec'in "Design reference" satırı); mockup değişirse spec
+  değişir (R-08). Artifact herkese açık paylaşılmadan önce insan onayı alınır.
+- Renk ve ölçü token'ları mockup'tan `src/frontend/src/shared/styles/app.css` içindeki CSS değişkenlerine alınır.
+
 ## Known traps
 <!-- Starts empty. One line per trap of this stack that a builder can know up front:
      "<trap> — <what to do instead> — from <spec/finding>". A line is added when triage marks a
@@ -79,9 +85,14 @@
 ## Enforced by tooling
 <!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.
 Wire new rules into `scripts/check` whenever possible — prose is advice, tooling is law. -->
-Planlı; walking skeleton bu araçları `scripts/check`'e bağlayınca geçerli olur:
-- C#: `Nullable=enable`, `TreatWarningsAsErrors=true`, .NET analizörleri (`AnalysisLevel=latest-recommended`),
-  `dotnet format --verify-no-changes`.
+Spec 0001'den beri `scripts/check`'te etkin:
+- C#: `Nullable=enable`, `TreatWarningsAsErrors=true`, .NET analizörleri (`AnalysisLevel=latest-recommended`,
+  `EnforceCodeStyleInBuild`), `.editorconfig` adlandırma kuralları, `dotnet format --verify-no-changes`.
+  Testlerde yalnız CA1707 kapalıdır (`Method_Condition_ExpectedResult` adları).
 - TypeScript: `strict: true`, `tsc --noEmit`; ESLint (`react-hooks`, `no-restricted-syntax` ile
   `dangerouslySetInnerHTML` yasağı); Prettier `--check`.
-- Mimari: NetArchTest testleri FD-1…FD-5'i (`docs/architecture.md`) zorlar.
+- Mimari: `ArchitectureTests` FD-1…FD-5'i (`docs/architecture.md`) zorlar — NetArchTest tip bağımlılıklarını,
+  Mono.Cecil IL taraması `IgnoreQueryFilters`/`FromSql*`/`SqlQuery*` ve yazma çağrılarını yakalar.
+- Kiracı: `ScorecardDbContext` her `ITenantScoped` entity'ye konvansiyonla filtre koyar ve `SaveChanges`'ta
+  kurumu damgalar; bağlam yokken erişim istisna atar (`TenantFilterTests`).
+- Bağımlılık açıkları: `audit` ve `web-audit` (full profil).

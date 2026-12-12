@@ -46,12 +46,14 @@ Her modül iki projede de aynı klasör adıyla bulunur (`Scorecard.Domain/<Mod�
 ## Forbidden dependencies (make them testable)
 <!-- Concrete prohibitions an architecture test could assert, e.g.
 "Module A never accesses Module B's internal types or storage — only its public interface." -->
-Mimari testleri (`tests/Scorecard.Api.Tests`, NetArchTest) bunları zorlar:
+Mimari testleri (`tests/Scorecard.Api.Tests/Architecture`: NetArchTest tip bağımlılıkları, Mono.Cecil IL taraması çağrıları) bunları zorlar:
 
 1. **FD-1:** `Scorecard.Domain`, `Scorecard.Api`'ye, `Microsoft.EntityFrameworkCore*`'a ve `Microsoft.AspNetCore*`'a
    bağımlı olamaz.
 2. **FD-2:** Bir modül başka bir modülün tablolarına/entity'lerine doğrudan yazamaz; yalnız o modülün public
-   uygulama servisini çağırır.
+   uygulama servisini çağırır. **Test edilebilir biçimi:** bir modülün entity'leri, DbSet erişimi ve yazma
+   kodu `Scorecard.Domain.<Modül>.Internal` / `Scorecard.Api.<Modül>.Internal` ad alanında durur; başka bir
+   modülün ad alanındaki hiçbir tip bunlara bağımlı olamaz (public servis `Internal` dışında).
 3. **FD-3:** `Scorecard` modülü hiçbir veriyi değiştiremez (yazma servisi çağırmaz, `SaveChanges` çağırmaz);
    aylık toplam tablosu tutulmaz.
 4. **FD-4:** `Import` tabloya doğrudan yazamaz; ekranların kullandığı aynı uygulama komutlarını çağırır (BR-1…BR-20
