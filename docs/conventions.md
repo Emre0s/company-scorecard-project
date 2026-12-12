@@ -73,7 +73,8 @@
 - `new Date("2026-12")` UTC gece yarısı ayrıştırılır, İstanbul'da ay kayabilir — `Period`'u `"YYYY-MM"` string taşı, `Date`'e çevirme — from bootstrap 2026-12-12
 - Excel: tarihler OA double, sayılar metin, birleştirilmiş hücreler ve gizli satırlar gelebilir — ayrıştırıcıda her biri için test; formül değil saklı değer okunur — from bootstrap 2026-12-12
 - Arda kalan süreçler: MSBuild düğümleri / VBCSCompiler, `vitest` izleme modu, Testcontainers Ryuk — `-nodeReuse:false --disable-build-servers`, her zaman `vitest run`; residue testi `check.conf` her değiştiğinde — from bootstrap 2026-12-12
-- Depo OneDrive altında (`C:\Users\…\OneDrive\Desktop\…`): `node_modules`, `bin/`, `obj/` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — depoyu OneDrive dışına taşı (açık karar, bootstrap raporu) — from bootstrap 2026-12-12
+- ANEW betikleri (`scripts/gate`, `scripts/status`, `scripts/selftest`) `tr_TR` yerel ayarında `awk tolower` ile "VERIFY"→"verıfy", "Info"→"ınfo" yapar; VERIFY turları ve Info bulguları yanlış okunur — Git Bash'te `export LC_ALL=C.UTF-8` (`~/.bashrc`, kullanıcı ayarlar); `C.UTF-8` ile selftest 806/0 — from bootstrap 2026-12-12
+- Depo OneDrive altında (`C:\Users\…\OneDrive\Desktop\…`): `node_modules`, `bin/`, `obj/` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — depoyu OneDrive dışına taşı (ertelendi: `specs/backlog.md` B-8) — from bootstrap 2026-12-12
 
 ## Enforced by tooling
 <!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.

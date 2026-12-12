@@ -1,6 +1,6 @@
 # Domain
 
-> Bootstrap 2026-12-12 ile dolduruldu. Kaynak: `sirket-karnesi-domain-brief.pdf` (Alan Tanım Dokümanı v1.0)
+> Bootstrap 2026-12-12 ile dolduruldu. Kaynak: `docs/brief/sirket-karnesi-domain-brief.pdf` (Alan Tanım Dokümanı v1.0)
 > ve bootstrap mülakatı. Burada olmayan bir terim için ajan kendi anlamını uydurur — eksik terimi ekleyin.
 
 ## Product & goal
