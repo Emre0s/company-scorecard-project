@@ -95,6 +95,7 @@ public class ArchitectureTests
         Assert.Contains("IgnoreQueryFilters", found);
         Assert.Contains("FromSqlRaw", found);
         Assert.Contains("SqlQueryRaw", found);
+        Assert.Contains("ExecuteSqlRaw", found);
     }
 
     [Fact]
@@ -107,9 +108,14 @@ public class ArchitectureTests
         Assert.Contains("Add", found);
     }
 
+    /// <summary>
+    /// FD-5: IgnoreQueryFilters and raw SQL writes (ExecuteSql*) anywhere; raw SQL reads outside Scorecard.
+    /// ExecuteSql* is allowed nowhere — outside Scorecard it is raw SQL, inside it a write (FD-3) (review M-1).
+    /// </summary>
     private static IEnumerable<CallSite> QueryFilterBypasses(IEnumerable<CallSite> calls) =>
         calls.Where(c =>
             c.CalleeMethod == "IgnoreQueryFilters"
+            || c.CalleeMethod.StartsWith("ExecuteSql", StringComparison.Ordinal)
             || ((c.CalleeMethod.StartsWith("FromSql", StringComparison.Ordinal) || c.CalleeMethod.StartsWith("SqlQuery", StringComparison.Ordinal))
                 && !InNamespace(c.CallerNamespace, "Scorecard.Api.Scorecard")));
 
@@ -143,6 +149,8 @@ public class ArchitectureTests
         public IQueryable<Row> Raw() => db.Set<Row>().FromSqlRaw("SELECT 1");
 
         public IQueryable<int> RawScalar() => db.Database.SqlQueryRaw<int>("SELECT 1");
+
+        public int RawWrite() => db.Database.ExecuteSqlRaw("DELETE FROM rows");
 
         public async Task WriteAsync(Row row)
         {
