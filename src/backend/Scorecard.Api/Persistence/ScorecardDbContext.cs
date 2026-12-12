@@ -10,6 +10,9 @@ namespace Scorecard.Api.Persistence;
 /// every <see cref="ITenantScoped"/> entity gets a global query filter on the active organization by convention;
 /// without an active organization reads and writes of tenant data throw; added records are stamped with the
 /// active organization; an update or delete that moves a record to, or touches one of, another organization throws.
+/// The query filter never reaches SaveChanges' UPDATE/DELETE, so OrgId is also a concurrency token: the statement
+/// carries <c>AND org_id = @original</c>, and a stub claiming the active organization for another organization's key
+/// affects no row and throws <see cref="DbUpdateConcurrencyException"/> (review H-1).
 /// </summary>
 public class ScorecardDbContext : DbContext
 {
@@ -72,6 +75,7 @@ public class ScorecardDbContext : DbContext
             var entity = modelBuilder.Entity(entityType.ClrType);
             entity.HasQueryFilter(TenantFilterName, Expression.Lambda(sameOrg, record));
             entity.HasIndex(nameof(ITenantScoped.OrgId));
+            entity.Property(nameof(ITenantScoped.OrgId)).IsConcurrencyToken();
         }
     }
 

@@ -95,6 +95,31 @@ public sealed class TenantFilterTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Delete_InTenantA_CannotDeleteTenantBRecordViaStub()
+    {
+        // A stub that claims organization A for B's key: no load, so EF Core's query filter never runs (review H-1).
+        var inA = Context(OrgA);
+        inA.ProbeRecords.Remove(new ProbeRecord { Id = _b1.Id, OrgId = OrgA, Name = "B1" });
+
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => inA.SaveChangesAsync(Cancel));
+        Assert.Equal(OrgB, await StoredOrgIdAsync(_b1.Id));
+        Assert.Equal(3, await StoredCountAsync());
+    }
+
+    [Fact]
+    public async Task Update_InTenantA_CannotModifyTenantBRecordViaAttachedStub()
+    {
+        var inA = Context(OrgA);
+        var stub = new ProbeRecord { Id = _b1.Id, OrgId = OrgA, Name = "changed by A" };
+        inA.ProbeRecords.Attach(stub);
+        inA.Entry(stub).Property(r => r.Name).IsModified = true;
+
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => inA.SaveChangesAsync(Cancel));
+        Assert.Equal("B1", await StoredNameAsync(_b1.Id));
+        Assert.Equal(OrgB, await StoredOrgIdAsync(_b1.Id));
+    }
+
+    [Fact]
     public async Task Read_WithoutTenant_IsRejected()
     {
         var noTenant = Context(tenant: null);
