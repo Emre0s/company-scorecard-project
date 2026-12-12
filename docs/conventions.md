@@ -81,6 +81,9 @@
 - Arda kalan süreçler: MSBuild düğümleri / VBCSCompiler, `vitest` izleme modu, Testcontainers Ryuk — `-nodeReuse:false --disable-build-servers`, her zaman `vitest run`; residue testi `check.conf` her değiştiğinde — from bootstrap 2026-12-12
 - ANEW betikleri (`scripts/gate`, `scripts/status`, `scripts/selftest`) `tr_TR` yerel ayarında `awk tolower` ile "VERIFY"→"verıfy", "Info"→"ınfo" yapar; VERIFY turları ve Info bulguları yanlış okunur — Git Bash'te `export LC_ALL=C.UTF-8` (`~/.bashrc`, kullanıcı ayarlar); `C.UTF-8` ile selftest 806/0 — from bootstrap 2026-12-12
 - Depo OneDrive altında (`C:\Users\…\OneDrive\Desktop\…`): `node_modules`, `bin/`, `obj/` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — depoyu OneDrive dışına taşı (ertelendi: `specs/backlog.md` B-8) — from bootstrap 2026-12-12
+- EF Core global query filter `SaveChanges`'ın UPDATE/DELETE WHERE'ine girmez — kiracı sütununu (`OrgId`) concurrency token yap; stub ile Remove/Attach başka kurumun satırını etkilemesin — from spec 0001, H-1
+- Vitest `test.env.TZ` worker'ın saat dilimini değiştirmez — `vite.config.ts`'te ana süreçte `process.env.TZ` ata — from spec 0001, I-2
+- tr-TR makinede `dotnet` CLI çıktısı yerelleşir — çıktı ayrıştıran adımlarda `DOTNET_CLI_UI_LANGUAGE=en` — from spec 0001, I-2
 
 ## Enforced by tooling
 <!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.
