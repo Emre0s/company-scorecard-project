@@ -1,6 +1,6 @@
 # Spec 0001 — Walking skeleton: karne kabuğu, sistem durumu, kiracı filtresi iskeleti
 
-- Status: In progress
+- Status: Shipped
 - Mode: lite
 - Plan: `specs/plans/0001-plan.md`
 - Self-critique: done
@@ -77,25 +77,25 @@ veri, karne sayıları, kullanıcı girişi ve oturum **yoktur** (oturum ve kiml
   2026-12-12, eğitim kapsamı korunuyor.
 
 ## Acceptance criteria
-- [ ] AC-1 — Sunucu ve veritabanı erişilebilirken sistem durumu sorgusu oturumsuz yanıt verir: sunucu "çalışıyor", veritabanı "çalışıyor", genel durum "çalışıyor"; yanıtta sürüm, sunucu adı, bağlantı bilgisi ya da hata ayrıntısı yoktur.
-- [ ] AC-2 — Veritabanı erişilemezken ya da 2 saniye içinde yanıt vermezken sistem durumu sorgusu veritabanını "ulaşılamıyor", genel durumu "ulaşılamıyor" bildirir ve hizmetin kullanılamadığını belirten bir yanıt durumuyla döner; bağlantı hatasının ayrıntısı yanıtta yoktur.
-- [ ] AC-3 — Sistem durumu sorgusu dışındaki her sunucu ucu oturumsuz isteği reddeder (401); yeni eklenen bir uç bu denetime kendiliğinden girer.
-- [ ] AC-4 — Kontrollü olarak A kurumu bağlamı kurulduğunda kiracı verisi okumaları yalnız A'nın kayıtlarını döndürür; B kurumunun kayıtları hiçbir okumada dönmez.
-- [ ] AC-5 — A kurumu bağlamında yazılan bir kiracı kaydı A ile işaretlenir; isteğin taşıdığı başka bir kurum bilgisi kaydın kurumunu değiştirmez.
-- [ ] AC-6 — Etkin kurum bağlamı yokken kiracı verisine erişim reddedilir; ne boş sonuç ne de herhangi bir kurumun kaydı döner.
-- [ ] AC-7 — FD-1…FD-5'in her biri için bir mimari testi vardır ve kurala bilinçli aykırı bir değişiklik o testi kırmızıya çevirir.
-- [ ] AC-8 — Hızlı profil entegrasyon testlerini koşmaz, tam profil koşar; her test tam olarak bir profilde çalışır (etiket seçicisi, liste değil).
-- [ ] AC-9 — S-1: Karne kabuğu açılışta yan menüyü (Karne etkin), üst çubuğu, dört kahraman kartını "Henüz veri yok" ile, boş grafik alanını ve sistem durumunda iki bileşeni "Çalışıyor" ile ve `SS:dd` biçiminde son kontrol saatiyle gösterir; diğer menü öğeleri "yakında" etiketiyle devre dışıdır ve üst çubukta "Oturum açma yakında" yazar.
-- [ ] AC-10 — S-2: Sistem durumu yanıtı gelene kadar kart "Kontrol ediliyor…" ve yer tutucular gösterir.
-- [ ] AC-11 — S-3a/S-3b: Veritabanı ulaşılamıyorsa veritabanı satırı "Ulaşılamıyor", açıklama ve izleme kimliği gösterilir; sunucuya hiç ulaşılamıyorsa "Sunucuya ulaşılamıyor" gösterilir; ikisinde de "Yeniden dene" durumu yeniden sorgular.
-- [ ] AC-12 — S-4: 768 px'in altında yan menü yerine menü düğmesi görünür; düğme klavye ve dokunmayla menüyü açar/kapatır ve açık/kapalı durumunu erişilebilir olarak bildirir.
+- [x] AC-1 — Sunucu ve veritabanı erişilebilirken sistem durumu sorgusu oturumsuz yanıt verir: sunucu "çalışıyor", veritabanı "çalışıyor", genel durum "çalışıyor"; yanıtta sürüm, sunucu adı, bağlantı bilgisi ya da hata ayrıntısı yoktur.
+- [x] AC-2 — Veritabanı erişilemezken ya da 2 saniye içinde yanıt vermezken sistem durumu sorgusu veritabanını "ulaşılamıyor", genel durumu "ulaşılamıyor" bildirir ve hizmetin kullanılamadığını belirten bir yanıt durumuyla döner; bağlantı hatasının ayrıntısı yanıtta yoktur.
+- [x] AC-3 — Sistem durumu sorgusu dışındaki her sunucu ucu oturumsuz isteği reddeder (401); yeni eklenen bir uç bu denetime kendiliğinden girer.
+- [x] AC-4 — Kontrollü olarak A kurumu bağlamı kurulduğunda kiracı verisi okumaları yalnız A'nın kayıtlarını döndürür; B kurumunun kayıtları hiçbir okumada dönmez.
+- [x] AC-5 — A kurumu bağlamında yazılan bir kiracı kaydı A ile işaretlenir; isteğin taşıdığı başka bir kurum bilgisi kaydın kurumunu değiştirmez.
+- [x] AC-6 — Etkin kurum bağlamı yokken kiracı verisine erişim reddedilir; ne boş sonuç ne de herhangi bir kurumun kaydı döner.
+- [x] AC-7 — FD-1…FD-5'in her biri için bir mimari testi vardır ve kurala bilinçli aykırı bir değişiklik o testi kırmızıya çevirir.
+- [x] AC-8 — Hızlı profil entegrasyon testlerini koşmaz, tam profil koşar; her test tam olarak bir profilde çalışır (etiket seçicisi, liste değil).
+- [x] AC-9 — S-1: Karne kabuğu açılışta yan menüyü (Karne etkin), üst çubuğu, dört kahraman kartını "Henüz veri yok" ile, boş grafik alanını ve sistem durumunda iki bileşeni "Çalışıyor" ile ve `SS:dd` biçiminde son kontrol saatiyle gösterir; diğer menü öğeleri "yakında" etiketiyle devre dışıdır ve üst çubukta "Oturum açma yakında" yazar.
+- [x] AC-10 — S-2: Sistem durumu yanıtı gelene kadar kart "Kontrol ediliyor…" ve yer tutucular gösterir.
+- [x] AC-11 — S-3a/S-3b: Veritabanı ulaşılamıyorsa veritabanı satırı "Ulaşılamıyor", açıklama ve izleme kimliği gösterilir; sunucuya hiç ulaşılamıyorsa "Sunucuya ulaşılamıyor" gösterilir; ikisinde de "Yeniden dene" durumu yeniden sorgular.
+- [x] AC-12 — S-4: 768 px'in altında yan menü yerine menü düğmesi görünür; düğme klavye ve dokunmayla menüyü açar/kapatır ve açık/kapalı durumunu erişilebilir olarak bildirir.
 
 ## Definition of Done
-- [ ] Every acceptance criterion mapped to proof (test or reproducible observation)
-- [ ] `scripts/check` green
-- [ ] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
-- [ ] Docs / ADRs updated if behavior or architecture changed
-- [ ] Spec moved to `specs/done/` (it becomes immutable there)
+- [x] Every acceptance criterion mapped to proof (test or reproducible observation)
+- [x] `scripts/check` green
+- [x] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
+- [x] Docs / ADRs updated if behavior or architecture changed
+- [x] Spec moved to `specs/done/` (it becomes immutable there)
 
 ## Scorecard (fill at ship — honest numbers make the process improvable)
 | Metric | Value |
