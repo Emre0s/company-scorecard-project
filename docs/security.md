@@ -33,6 +33,10 @@ Hassas alanlar: `auth`, `tenant-isolation` (`docs/domain.md`).
 - **Default deny:** fallback authorization policy kimliği doğrulanmamış her isteği reddeder (401); her endpoint
   izin verdiği rolleri açıkça bildirir. Roller: sahip · satış · finans · görüntüleyici; görüntüleyici hiçbir
   yazma endpoint'ine erişemez (403, BR-13).
+- **Tek istisna — `GET /health`** (spec 0001): oturumsuz yanıt verir (`AllowAnonymous`); gövde yalnız
+  `status` ve `components.{api,database}` = `ok|unavailable` içerir — sürüm, sunucu adı, bağlantı bilgisi, hata
+  ayrıntısı yok; izleme kimliği gövdede değil `X-Trace-Id` başlığında. Başka bir anonim uç ADR ister;
+  `EndpointAuthorizationTests` her uçta bunu denetler.
 - **Kiracı:** `org_id` **yalnız** oturumdaki kullanıcıdan alınır; URL, gövde ya da başlıktaki `org_id` hiçbir zaman
   kullanılmaz. Her sorgu global query filter ile süzülür (FD-5). Başka kurumun kaydı **404** döner (varlığı sızmaz).
 

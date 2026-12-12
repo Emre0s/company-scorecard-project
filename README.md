@@ -12,6 +12,13 @@ Use this repo as a GitHub template (or drop it into an existing project), instal
 your AI tool, run the bootstrap workflow, and start your first feature. No frameworks, no
 dependencies, no code generators — a working *system*, written in Markdown plus a few small POSIX scripts.
 
+## Şirket Karnesi — yerelde çalıştırma
+1. Ön koşullar: .NET SDK 10, Node 26, Docker (yalnız tam profil); doğrulama: `./scripts/check` (`--fast` Docker'sız).
+2. Veritabanı: `dotnet user-secrets set ConnectionStrings:Scorecard "<bağlantı dizesi>" --project src/backend/Scorecard.Api`, sonra `dotnet tool restore && dotnet ef database update --project src/backend/Scorecard.Api`.
+3. API: `dotnet run --project src/backend/Scorecard.Api` (http://localhost:5080, `GET /health`).
+4. Önyüz: `npm ci --prefix src/frontend && npm run --prefix src/frontend dev` (Vite, `/health` API'ye yönlenir).
+5. Ekran görüntüsü kipi: `VITE_TEST_MODE=1 npm run --prefix src/frontend dev`, adres `?state=ok|loading|db-down|offline`.
+
 ## Why this exists
 
 AI lowers development latency — and amplifies decision errors. A misunderstood requirement once

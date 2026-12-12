@@ -58,6 +58,12 @@
 6. **Kiracı:** her kiracı verisi tablosunda `org_id NOT NULL`; `org_id` yalnız oturumdan gelir (`docs/security.md`).
 7. **Salt ekleme:** `quote_revisions` ve `event_log` için uygulama yalnız `INSERT` yapar.
 
+## UI and design
+- **Mockup kuralı (spec 0001):** her UI spec'i brief'in görsel diline (`docs/brief/`) uygun bir Claude Artifact
+  mockup'ına, onaylanan **sürüm kimliğiyle** bağlanır (spec'in "Design reference" satırı); mockup değişirse spec
+  değişir (R-08). Artifact herkese açık paylaşılmadan önce insan onayı alınır.
+- Renk ve ölçü token'ları mockup'tan `src/frontend/src/shared/styles/app.css` içindeki CSS değişkenlerine alınır.
+
 ## Known traps
 <!-- Starts empty. One line per trap of this stack that a builder can know up front:
      "<trap> — <what to do instead> — from <spec/finding>". A line is added when triage marks a
@@ -75,13 +81,21 @@
 - Arda kalan süreçler: MSBuild düğümleri / VBCSCompiler, `vitest` izleme modu, Testcontainers Ryuk — `-nodeReuse:false --disable-build-servers`, her zaman `vitest run`; residue testi `check.conf` her değiştiğinde — from bootstrap 2026-12-12
 - ANEW betikleri (`scripts/gate`, `scripts/status`, `scripts/selftest`) `tr_TR` yerel ayarında `awk tolower` ile "VERIFY"→"verıfy", "Info"→"ınfo" yapar; VERIFY turları ve Info bulguları yanlış okunur — Git Bash'te `export LC_ALL=C.UTF-8` (`~/.bashrc`, kullanıcı ayarlar); `C.UTF-8` ile selftest 806/0 — from bootstrap 2026-12-12
 - Depo OneDrive altında (`C:\Users\…\OneDrive\Desktop\…`): `node_modules`, `bin/`, `obj/` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — depoyu OneDrive dışına taşı (ertelendi: `specs/backlog.md` B-8) — from bootstrap 2026-12-12
+- EF Core global query filter `SaveChanges`'ın UPDATE/DELETE WHERE'ine girmez — kiracı sütununu (`OrgId`) concurrency token yap; stub ile Remove/Attach başka kurumun satırını etkilemesin — from spec 0001, H-1
+- Vitest `test.env.TZ` worker'ın saat dilimini değiştirmez — `vite.config.ts`'te ana süreçte `process.env.TZ` ata — from spec 0001, I-2
+- tr-TR makinede `dotnet` CLI çıktısı yerelleşir — çıktı ayrıştıran adımlarda `DOTNET_CLI_UI_LANGUAGE=en` — from spec 0001, I-2
 
 ## Enforced by tooling
 <!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.
 Wire new rules into `scripts/check` whenever possible — prose is advice, tooling is law. -->
-Planlı; walking skeleton bu araçları `scripts/check`'e bağlayınca geçerli olur:
-- C#: `Nullable=enable`, `TreatWarningsAsErrors=true`, .NET analizörleri (`AnalysisLevel=latest-recommended`),
-  `dotnet format --verify-no-changes`.
+Spec 0001'den beri `scripts/check`'te etkin:
+- C#: `Nullable=enable`, `TreatWarningsAsErrors=true`, .NET analizörleri (`AnalysisLevel=latest-recommended`,
+  `EnforceCodeStyleInBuild`), `.editorconfig` adlandırma kuralları, `dotnet format --verify-no-changes`.
+  Testlerde yalnız CA1707 kapalıdır (`Method_Condition_ExpectedResult` adları).
 - TypeScript: `strict: true`, `tsc --noEmit`; ESLint (`react-hooks`, `no-restricted-syntax` ile
   `dangerouslySetInnerHTML` yasağı); Prettier `--check`.
-- Mimari: NetArchTest testleri FD-1…FD-5'i (`docs/architecture.md`) zorlar.
+- Mimari: `ArchitectureTests` FD-1…FD-5'i (`docs/architecture.md`) zorlar — NetArchTest tip bağımlılıklarını,
+  Mono.Cecil IL taraması `IgnoreQueryFilters`/`FromSql*`/`SqlQuery*` ve yazma çağrılarını yakalar.
+- Kiracı: `ScorecardDbContext` her `ITenantScoped` entity'ye konvansiyonla filtre koyar ve `SaveChanges`'ta
+  kurumu damgalar; bağlam yokken erişim istisna atar (`TenantFilterTests`).
+- Bağımlılık açıkları: `audit` ve `web-audit` (full profil).
