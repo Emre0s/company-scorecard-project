@@ -61,10 +61,14 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     {
         public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
         {
-            app.UseRouting();
-            app.UseAuthentication();
-            app.UseAuthorization();
-            app.UseEndpoints(endpoints => endpoints.MapGet(ProtectedTestPath, () => Results.Text("protected")));
+            // Only this path branches off; every other request goes through the app's pipeline untouched.
+            app.MapWhen(context => context.Request.Path == ProtectedTestPath, branch =>
+            {
+                branch.UseRouting();
+                branch.UseAuthentication();
+                branch.UseAuthorization();
+                branch.UseEndpoints(endpoints => endpoints.MapGet(ProtectedTestPath, () => Results.Text("protected")));
+            });
             next(app);
         };
     }
