@@ -1,6 +1,6 @@
 # Testing
 
-> **Template — filled during bootstrap.**
+> Bootstrap 2026-12-12 ile dolduruldu.
 
 ## The contract
 - Every acceptance criterion maps to at least one test (criterion ↔ test map lives in the plan).
@@ -10,9 +10,45 @@
 ## Frameworks & layout
 <!-- Test framework(s), where tests live, naming pattern. -->
 
+| Katman | Araç | Yer | Profil |
+|---|---|---|---|
+| Alan birim testleri | xUnit v3 | `tests/Scorecard.Domain.Tests/` | fast |
+| Mimari testleri | xUnit v3 + NetArchTest | `tests/Scorecard.Api.Tests/Architecture/` | fast |
+| API entegrasyon testleri | xUnit v3 + `WebApplicationFactory` + Testcontainers (PostgreSQL 18) | `tests/Scorecard.Api.Tests/` — `[Trait("Category","Integration")]` | full |
+| Önyüz bileşen testleri | Vitest + React Testing Library + jsdom; API taklidi MSW | `src/frontend/src/**/*.test.tsx` | fast |
+| e2e | yok (v1) | — | — |
+
+- **Seçici (Two speeds, rule 4):** fast `dotnet test --filter "Category!=Integration"`, full-only
+  `dotnet test --filter "Category=Integration"` — bir test her zaman ikisinden birindedir.
+- **Adlandırma:** C# `Method_Condition_ExpectedResult`; Vitest `describe('<Bileşen>')` + davranış cümlesi.
+- **Veri (Resource hygiene, rule 5):** her entegrasyon çalıştırması Testcontainers ile yeni bir PostgreSQL
+  konteyneri açar, migration'ları uygular ve bitince konteyneri durdurur; çalıştırmalar arası veri taşınmaz.
+- **Determinism — bu yığında nasıl:**
+  - Saat: uygulama saati yalnız `TimeProvider`'dan okur; testlerde `FakeTimeProvider` (Microsoft.Extensions.TimeProvider.Testing)
+    sabit bir ana ayarlanır. Önyüzde `vi.useFakeTimers()` + `vi.setSystemTime(...)`.
+  - Saat dilimi ve kültür: testler `Europe/Istanbul` ve `tr-TR` ile sabitlenir (backend: test host'ta
+    `CultureInfo.DefaultThreadCurrentCulture`; önyüz: `TZ=Europe/Istanbul` ortam değişkeni ve `Intl` için sabit `tr-TR`).
+  - Rastgelelik: üretim kodunda rastgele değer yok; UUIDv7 üretimi testte sabit sırayla taklit edilebilir.
+  - Hareket: Recharts animasyonu uygulamanın test bayrağıyla (`VITE_TEST_MODE=1` → `isAnimationActive={false}`)
+    ve ekran görüntülerinde Playwright `reducedMotion: 'reduce'` ile kapanır.
+  - Dış servisler: Google/Microsoft girişi ve e-posta gönderimi testte stub'lanır.
+- **Arayüz kanıtı (Evidence for UI criteria):** ekran görüntülerini VERIFY oturumu headless Playwright ile,
+  depo dışındaki geçici bir klasörde alır; Playwright bir check adımı değildir.
+
 ## What must be tested
 <!-- e.g. every business rule (BR-n), every boundary/forbidden dependency; the e2e journeys and
      budget, if the project has e2e at all (Test layers). -->
+- Her iş kuralı BR-1…BR-20 (`docs/domain.md`) en az bir testle; dağıtım ve yuvarlama sınır değerleriyle
+  (1 kuruş artık, tek taksit, süresiz iş).
+- Her yasak bağımlılık FD-1…FD-5 (`docs/architecture.md`) bir mimari testiyle; FD-6 bileşen testlerinde ve incelemede.
+- **Kiracı izolasyonu (`tenant-isolation`):** ortak bir entegrasyon testi kayıtlı bütün endpoint'leri tarar; B
+  kurumunun oturumuyla A kurumunun kaynaklarını ister ve her birinde **404** bekler. Yeni endpoint kendiliğinden
+  bu teste girer.
+- **Rol yetkisi (`auth`):** her yazma endpoint'i görüntüleyici rolüyle **403** döner; oturumsuz her istek **401**.
+- Her ekranın durumları (boş, yükleniyor, hata, başarılı, yetki yok) bileşen testinde.
+- Excel ayrıştırıcısı: OA tarih, metin sayı, `tr-TR` biçimi, birleştirilmiş hücre, gizli satır, hatalı satır raporu.
+- **e2e: yok.** v1 e2e testi içermez (Test layers, rule 2); bütçe 0 yolculuk. Eklenmesi spec + ADR ister.
+- Kapsama yüzdesi hedefi yoktur; ölçüt her kabul kriterinin ve her BR'nin bir teste bağlı olmasıdır.
 
 ## Test layers
 1. **The cheapest test that proves the criterion.** Unit first, then component or integration

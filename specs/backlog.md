@@ -14,3 +14,20 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: <the reviewer's action> — Deferred by: <name, or auto>, <YYYY-MM-DD>, <why>
   A decision deferred at bootstrap (its REPORT) uses Source: bootstrap <YYYY-MM-DD>.
 -->
+
+- **B-1** — Tahakkuk (hak ediş) esaslı gerçekleşme, kurum ayarı olarak — Source: bootstrap 2026-12-12 (domain brief §9) — Severity: n/a
+  — Recommendation: pilot bir hizmet şirketi ihtiyacı gösterirse spec; `Target.metric` alanı (BR-18) yer açar — Deferred by: Emre Söylemez, 2026-12-12, v1 nakit esası; iki hesap yolu test yükünü ikiye katlar
+- **B-2** — Geçmiş ay kapanış kilidi — Source: bootstrap 2026-12-12 (domain brief §9) — Severity: n/a
+  — Recommendation: pilot geri bildirimine göre karar; v1 serbest + EventLog (BR-19) — Deferred by: Emre Söylemez, 2026-12-12, pilot belirleyecek
+- **B-3** — Ek hedef metrikleri (yeni iş sayısı, marj, tahsilat oranı) — Source: bootstrap 2026-12-12 (domain brief §9) — Severity: n/a
+  — Recommendation: v1 sonrası, `Target.metric` üzerinden ayrı spec — Deferred by: Emre Söylemez, 2026-12-12, v1 yalnız tahsil edilen gelir
+- **B-4** — Fiyatlama modeli (kurum başı / kullanıcı başı) ve abonelik/ödeme — Source: bootstrap 2026-12-12 (domain brief §9) — Severity: n/a
+  — Recommendation: satış kararı; karar verilince ödeme ayrı spec (hassas alan adayı) — Deferred by: Emre Söylemez, 2026-12-12, satış kararı, v1'de ödeme kodu yok
+- **B-5** — KDV dahil (brüt) gösterim tercihi — Source: bootstrap 2026-12-12 (domain brief §9) — Severity: n/a
+  — Recommendation: v2'de kurum ayarı olarak — Deferred by: Emre Söylemez, 2026-12-12, v1 yalnız KDV hariç (BR-12)
+- **B-6** — KVKK: kurum silme ve veri dışa aktarma talebinin otomasyonu — Source: bootstrap 2026-12-12 — Severity: n/a
+  — Recommendation: pilot canlıya geçmeden önce süreç; otomasyon `personal-data` hassas alanında spec — Deferred by: Emre Söylemez, 2026-12-12, v1'de elle karşılanır
+- **B-7** — Barındırma bölgesi (Türkiye / AB) ve e-posta servisi seçimi — Source: bootstrap 2026-12-12 — Severity: n/a
+  — Recommendation: haftalık karne e-postası spec'inden ve ilk deploy'dan önce ADR — Deferred by: Emre Söylemez, 2026-12-12, deploy kararı henüz yok
+- **B-8** — Depoyu OneDrive dışına taşımak (ör. `C:\dev\company-scorecard-project`); OneDrive `node_modules`/`bin`/`obj` eşitlemesi derlemeyi yavaşlatır, dosya kilidi ve flaky test üretir — Source: bootstrap 2026-12-12 — Severity: n/a
+  — Recommendation: walking skeleton BUILD'inden önce taşı; flaky test görülürse R-03'te önce bunu ele — Deferred by: Emre Söylemez, 2026-12-12, şimdilik ertelendi

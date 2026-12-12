@@ -1,6 +1,6 @@
 # Git
 
-> **Template — adjust at bootstrap.** Defaults below are safe; loosen consciously, not accidentally.
+> Bootstrap 2026-12-12 ile ayarlandı. Defaults below are safe; loosen consciously, not accidentally.
 
 ## Branching
 - `feature/<spec-no>-<short-name>` — **no branch without a spec.** Also for CHANGE-lane mini-specs.
@@ -15,6 +15,8 @@
   Review fixes name their fix round instead of the step:
   `fix(catalog): empty page size [plan 0001/fix-2]` — the reviewer counts rounds from these
   (R-06 after round 3).
+- Kapsam (scope) mimari modül adıdır: `tenancy`, `customers`, `quotes`, `jobs`, `expenses`, `targets`,
+  `scorecard`, `import`, `audit`; önyüz-only değişiklikte `web`. Commit mesajları İngilizce.
 - Agent commits follow the same standard: the agent writes the message, the human approves it
   through the gate before the commit, not one by one — an approved plan covers its
   `[plan NNNN/n]` and `[plan NNNN/fix-k]` commits, the ship approval the ship commit. Every
@@ -47,6 +49,8 @@
 ## Trivial changes
 <!-- Set at bootstrap. Applies only to requests the change-request triage rubric
      (workflows/change-request.md) classifies as TRIVIAL: no acceptance criterion changes, no shared code. -->
+- **Karar (bootstrap 2026-12-12): Policy (1) — PR + one reviewer, no spec.** Hassas alanlarda (`docs/domain.md`)
+  hiçbir değişiklik trivial sayılmaz.
 - Policy: **(1) PR + one reviewer, no spec** — default; alternatives: (2) direct commit allowed on a
   `trivial/<short-name>` branch · (3) everything goes through a mini-spec (`specs/TEMPLATE-mini.md`,
   its number from `./scripts/number spec`; no ANALYZE here: run the self-critique pass of
@@ -55,3 +59,5 @@
 
 ## Pull requests
 - PR template checklist completed; `scripts/check` green in CI; squash-merge.
+- **`main` dal koruması (GitHub, insan ayarlar):** Require a pull request · Require status checks (`check`,
+  `doctor`) · Require branches to be up to date before merging.
