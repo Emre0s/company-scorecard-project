@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/backend/Scorecard.Domain/Scorecard.Domain.csproj" />
+    <Project Path="src/backend/Scorecard.Api/Scorecard.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Scorecard.Domain.Tests/Scorecard.Domain.Tests.csproj" />
+    <Project Path="tests/Scorecard.Api.Tests/Scorecard.Api.Tests.csproj" />
+  </Folder>
+</Solution>
