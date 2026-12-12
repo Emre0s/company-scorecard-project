@@ -100,8 +100,8 @@ veri, karne sayıları, kullanıcı girişi ve oturum **yoktur** (oturum ve kiml
 ## Scorecard (fill at ship — honest numbers make the process improvable)
 | Metric | Value |
 |---|---|
-| Spec revisions | |
-| Fix rounds | |
-| Review findings: real / noise / deferred | |
-| Regressions introduced | |
-| Bugs escaped to production | |
+| Spec revisions | 0 (onaydan sonra değişmedi) |
+| Fix rounds | 2 (fix-1: review round 1; fix-2: verify L-1) |
+| Review findings: real / noise / deferred | 5 / 2 / 3 (real: H-1, M-1, L-2, I-2, verify L-1 · noise: round-1 I-1, verify I-1 · deferred: B-9, B-10, B-11) |
+| Regressions introduced | 0 |
+| Bugs escaped to production | 0 (henüz üretimde değil) |
