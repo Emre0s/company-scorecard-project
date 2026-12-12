@@ -24,7 +24,8 @@ public sealed class DatabaseHealthCheckTests
         var result = check.IsAvailableAsync(TestContext.Current.CancellationToken);
         _clock.Advance(TimeSpan.FromSeconds(2));
 
-        Assert.False(await result);
+        // Bounded wait (real time): a timeout above 2 s must fail this test, not hang it (verify L-1).
+        Assert.False(await result.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken));
         Assert.True(probeCancelled, "the slow probe is cancelled, not left running");
     }
 
